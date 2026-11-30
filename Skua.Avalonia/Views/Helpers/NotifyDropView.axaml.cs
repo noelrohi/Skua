@@ -11,6 +11,7 @@ public partial class NotifyDropView : UserControl
         ListInput.RemoveOnDelete(DropList, () => Model?.RemoveDropsCommand, () => Model?.RemoveAllDropsCommand);
         ListInput.DigitsOnly(SoundCount);
         ListInput.DigitsOnly(SoundDelay);
+        ListSelectionMenu.Attach(DropList);
     }
 
     private NotifyDropViewModel? Model => DataContext as NotifyDropViewModel;

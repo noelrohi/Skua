@@ -68,6 +68,7 @@
         <DockPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
             <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" Text="{Binding Accounts.SelectedAccountQuant, StringFormat='{}{0} selected'}" />
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6">
+                <Button Content="Select all" Command="{Binding Accounts.SelectAllCommand}" ToolTip.Tip="Selects the accounts the tag filter shows" />
                 <Button Content="Select none" Command="{Binding Accounts.DeselectAllCommand}" />
                 <Button Content="Up" Command="{Binding Accounts.MoveSelectedUpCommand}" />
                 <Button Content="Down" Command="{Binding Accounts.MoveSelectedDownCommand}" />

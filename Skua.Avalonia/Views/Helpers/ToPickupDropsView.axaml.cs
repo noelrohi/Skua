@@ -10,6 +10,7 @@ public partial class ToPickupDropsView : UserControl
         InitializeComponent();
         ListInput.RemoveOnDelete(ToPickupList, () => Model?.RemoveDropsCommand, () => Model?.RemoveAllDropsCommand);
         ListInput.DigitsOnly(Interval);
+        ListSelectionMenu.Attach(ToPickupList);
     }
 
     private ToPickupDropsViewModel? Model => DataContext as ToPickupDropsViewModel;

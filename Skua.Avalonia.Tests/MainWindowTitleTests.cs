@@ -13,8 +13,8 @@ using static Skua.Avalonia.Tests.Ui;
 
 namespace Skua.Avalonia.Tests;
 
-/// <summary>The main window's title: Core's, with the build's version and, when the developer chooses, the username; and the Engine Name.</summary>
-/// <remarks>In the Game View tests' collection, as they share the one Engine and its game. Every window is closed, and the option turned off, in a finally.</remarks>
+/// <summary>The main window's title: Core's, with the build's version and, by default, the username; and the Engine Name.</summary>
+/// <remarks>In the Game View tests' collection, as they share the one Engine and its game. Every window is closed, and the option turned back on (its default), in a finally.</remarks>
 [Collection(nameof(GameViewTests))]
 public sealed class MainWindowTitleTests(AppEngine app)
 {
@@ -28,6 +28,9 @@ public sealed class MainWindowTitleTests(AppEngine app)
         ISettingsService settings = app.Get<ISettingsService>();
         // As a settings file an older build wrote.
         settings.Set("ApplicationVersion", "0.0.0.1");
+        // Shown by default; this test is about the rest of the title.
+        MainViewModel model = app.Get<MainViewModel>();
+        model.ShowUsernameInTitle = false;
         Window main = new();
         Window alice = new();
         try
@@ -46,6 +49,7 @@ public sealed class MainWindowTitleTests(AppEngine app)
         }
         finally
         {
+            model.ShowUsernameInTitle = true;
             main.Close();
             alice.Close();
         }
@@ -54,8 +58,9 @@ public sealed class MainWindowTitleTests(AppEngine app)
     [AvaloniaFact]
     public async Task With_Show_Username_in_Title_on_the_title_ends_with_the_username_after_a_login_and_turning_it_off_removes_it_for_the_next_start_too()
     {
+        // On by default, as upstream made it.
+        Assert.True(new ClientSettings().ShowUsernameInTitle);
         MainViewModel model = app.Get<MainViewModel>();
-        model.ShowUsernameInTitle = false;
         AvaloniaWindowService windows = app.Get<AvaloniaWindowService>();
         Window main = new();
         List<bool> onUiThread = [];
@@ -69,10 +74,10 @@ public sealed class MainWindowTitleTests(AppEngine app)
             MainWindowTitle.Follow(main, app.Engine.Services, EngineName.Default);
             main.Show();
             HostWindow options = await ShowOptionsAsync(windows);
-            Assert.False(OptionCheckBox(options).IsChecked);
-            Assert.Equal($"Skua - {Version}", main.Title);
-
-            await ClickAsync(options, OptionCheckBox(options));
+            // The option window's item is made once per app, so a test before may have left it off.
+            if (OptionCheckBox(options).IsChecked != true)
+                await ClickAsync(options, OptionCheckBox(options));
+            Assert.True(OptionCheckBox(options).IsChecked);
             Assert.True(model.ShowUsernameInTitle);
             Assert.True(SavedSetting<bool>(ShowUsernameKey));
 
@@ -90,7 +95,7 @@ public sealed class MainWindowTitleTests(AppEngine app)
         }
         finally
         {
-            model.ShowUsernameInTitle = false;
+            model.ShowUsernameInTitle = true;
             windows.OpenWindow("Application")?.Close();
             main.Close();
             await app.Engine.Rpc.LogoutAsync(TestContext.Current.CancellationToken);

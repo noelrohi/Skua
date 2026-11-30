@@ -35,11 +35,6 @@
                         <TextBlock Text="{Binding Converter={x:Static views:GrabberListView.ItemText}}" />
                     </DataTemplate>
                 </ListBox.ItemTemplate>
-                <ListBox.ContextMenu>
-                    <ContextMenu>
-                        <MenuItem x:Name="UnselectAllItem" Header="Unselect All" />
-                    </ContextMenu>
-                </ListBox.ContextMenu>
             </ListBox>
             <GridSplitter Grid.Row="1" Grid.Column="1" ResizeDirection="Columns" />
             <skua:PropertyGrid

@@ -30,6 +30,7 @@ public partial class SavedAdvancedSkillsView : UserControl
         SkillsList.DoubleTapped += (_, _) => _model?.EditSelectedCommand.Execute(null);
         CopyItem.Click += (_, _) => Copy();
         PasteItem.Click += (_, _) => Paste();
+        ListSelectionMenu.Attach(SkillsList);
     }
 
     /// <summary>The clipboard the sets are copied to and pasted from; the app's own unless a test gives it another.</summary>

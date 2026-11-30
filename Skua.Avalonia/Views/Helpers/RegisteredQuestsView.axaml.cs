@@ -9,6 +9,7 @@ public partial class RegisteredQuestsView : UserControl
     {
         InitializeComponent();
         ListInput.RemoveOnDelete(AutoQuestsList, () => Model?.RemoveQuestsCommand, () => Model?.RemoveAllQuestsCommand);
+        ListSelectionMenu.Attach(AutoQuestsList);
     }
 
     private RegisteredQuestsViewModel? Model => DataContext as RegisteredQuestsViewModel;
