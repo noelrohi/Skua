@@ -139,7 +139,7 @@ internal sealed class FollowingList
 
     /// <summary>
     /// Ports <c>ListBoxCopySelectedBehavior</c> and <c>ListBoxUnselectAllMenuBehavior</c>: ⌘C copies the selected items, a line each, and the
-    /// list's context menu copies them or unselects them all.
+    /// list's context menu copies them, or selects or unselects them all.
     /// </summary>
     public static void CopyAndUnselect(ListBox list)
     {
@@ -152,9 +152,8 @@ internal sealed class FollowingList
         };
         MenuItem copy = new() { Header = "Copy" };
         copy.Click += (_, _) => CopySelected(list);
-        MenuItem unselectAll = new() { Header = "Unselect All" };
-        unselectAll.Click += (_, _) => list.UnselectAll();
-        list.ContextMenu = new ContextMenu { Items = { copy, unselectAll } };
+        list.ContextMenu = new ContextMenu { Items = { copy } };
+        ListSelectionMenu.Attach(list);
     }
 
     private static void CopySelected(ListBox list)

@@ -40,7 +40,7 @@ public partial class GrabberListView : UserControl
             ShowSelectionMode();
         };
         UnselectAll.Click += (_, _) => Items.UnselectAll();
-        UnselectAllItem.Click += (_, _) => Items.UnselectAll();
+        ListSelectionMenu.Attach(Items);
     }
 
     /// <summary>The items selected in the list, for the tasks' commands.</summary>
